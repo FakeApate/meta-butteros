@@ -1,16 +1,58 @@
-This README file contains information on the contents of the meta-butteros layer.
+# ButterOS
 
-Please see the corresponding sections below for details.
+Yocto/OpenEmbedded layer for the ButterOS distro targeting the Seeed reTerminal CM4 (machine `reterminal`).
 
-# Dependencies
+## Dependencies
 
 URI: https://codeberg.org/flk/meta-wayland.git
 branch: scarthgap
 
-# Table of Contents
+url: https://github.com/agherzan/meta-raspberrypi.git
+branch: scarthgap
 
-I. Adding the meta-butteros layer to your build
+## Adding the layer
 
-# I. Adding the meta-butteroslayer to your build
+From your build directory:
 
-Run 'bitbake-layers add-layer meta-butteros'
+```
+bitbake-layers add-layer meta-butteros
+```
+
+## Building with kas
+
+- Install kas: https://kas.readthedocs.io/en/latest/
+- Build the ButterOS image with the provided project file:
+
+```bash
+mkdir layers
+git clone https://github.com/FakeApate/meta-butteros.git layers/meta-butteros
+kas build layers/meta-butteros/kas/butteros.yml
+```
+
+## Containerized build
+
+If you have trouble installing the dependencies, then build using the crops/poky image (links: https://hub.docker.com/r/crops/poky, https://github.com/crops/poky-container).
+
+Example devcontainer.json:
+
+```json
+{
+  "name": "yocto",
+  "image": "crops/poky:fedora-40",
+  "mounts": [
+    "source=${localWorkspaceFolder}/work,target=/workdir,type=bind,consistency=cached"
+  ],
+  "workspaceFolder": "/workdir",
+  "postCreateCommand": "pip3 install --user kas",
+  "customizations": {
+    "vscode": {
+      "extensions": ["yocto-project.yocto-bitbake", "redhat.vscode-yaml"],
+      "settings": {
+        "bitbake.pathToBuildFolder": "${workspaceFolder}/build",
+        "bitbake.pathToEnvScript": "${workspaceFolder}/layers/openembedded-core/oe-init-build-env",
+        "bitbake.pathToBitbakeFolder": "${workspaceFolder}/layers/bitbake"
+      }
+    }
+  }
+}
+```

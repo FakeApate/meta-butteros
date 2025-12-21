@@ -4,14 +4,14 @@ distro: butteros
 machine: reterminal
 repos:
   openembedded-core:
-    url: git://git.openembedded.org/openembedded-core.git
+    url: https://git.openembedded.org/openembedded-core.git
     branch: scarthgap
     path: layers/openembedded-core
     layers:
       meta:
 
   meta-openembedded:
-    url: git://git.openembedded.org/meta-openembedded.git
+    url: https://git.openembedded.org/meta-openembedded.git
     branch: scarthgap
     path: layers/meta-openembedded
     layers:
@@ -36,7 +36,7 @@ repos:
     branch: scarthgap
 
   meta-yocto:
-    url: git://git.yoctoproject.org/git/meta-yocto.git
+    url: https://git.yoctoproject.org/git/meta-yocto.git
     branch: scarthgap
     path: layers/meta-yocto
     layers:
@@ -48,3 +48,15 @@ repos:
     branch: main
 
 local_conf_header:
+  build_performance: |
+    BB_NUMBER_THREADS = "16"
+    PARALLEL_MAKE = "-j 16"
+
+  build_handling: |
+    INHERIT="rm_work_and_downloads"
+    RM_OLD_IMAGE = "1"
+    IMAGE_FSTYPES = "wic wic.bmap"
+    PACKAGE_CLASSES="package_ipk"
+
+  accepted_licenses: |
+    LICENSE_FLAGS_ACCEPTED = "synaptics-killswitch "

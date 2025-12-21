@@ -1,5 +1,5 @@
 LICENSE = "MIT"
-include recipes-graphics/images/core-image-base.bb
+include recipes-core/images/core-image-base.bb
 
 IMAGE_INSTALL:append = " \
     seeed-linux-dtoverlays \
@@ -14,8 +14,6 @@ IMAGE_FEATURES += "splash package-management ssh-server-dropbear hwcodecs weston
 
 QB_MEM = "-m 512"
 
-PACKAGE_CLASSES="package_ipk"
-MACHINE="reterminal"
-IMAGE_FSTYPES="wic wic.bmap"
+PACKAGE_CLASSES ?= "package_ipk"
 
 REQUIRED_DISTRO_FEATURES = "wayland pam polkit opengl x11 seccomp"
