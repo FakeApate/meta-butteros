@@ -43,4 +43,8 @@ repos:
       meta-poky:
       meta-yocto-bsp:
 
+  meta-butteros:
+    path: layers/meta-butteros
+    branch: main
+
 local_conf_header:
