@@ -55,6 +55,9 @@ repos:
     branch: main
 
 local_conf_header:
+  cache_sstate: |
+    SSTATE_DIR = "/sstate"
+
   build_performance: |
     BB_NUMBER_THREADS = "16"
     PARALLEL_MAKE = "-j 16"
