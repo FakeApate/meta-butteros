@@ -3,15 +3,22 @@ header:
 distro: butteros
 machine: reterminal
 repos:
+  bitbake:
+    url: https://git.openembedded.org/bitbake
+    branch: "2.8"
+    path: layers/bitbake
+    layers:
+      bitbake: disabled
+
   openembedded-core:
-    url: https://git.openembedded.org/openembedded-core.git
+    url: https://git.openembedded.org/openembedded-core
     branch: scarthgap
     path: layers/openembedded-core
     layers:
       meta:
 
   meta-openembedded:
-    url: https://git.openembedded.org/meta-openembedded.git
+    url: https://git.openembedded.org/meta-openembedded
     branch: scarthgap
     path: layers/meta-openembedded
     layers:
@@ -21,7 +28,7 @@ repos:
       meta-oe:
 
   meta-raspberrypi:
-    url: https://github.com/agherzan/meta-raspberrypi.git
+    url: https://github.com/agherzan/meta-raspberrypi
     branch: scarthgap
     path: layers/meta-raspberrypi
 
@@ -31,12 +38,12 @@ repos:
     path: layers/meta-lts-mixins
 
   meta-wayland:
-    url: https://codeberg.org/flk/meta-wayland.git
+    url: https://codeberg.org/flk/meta-wayland
     path: layers/meta-wayland
     branch: scarthgap
 
   meta-yocto:
-    url: https://git.yoctoproject.org/git/meta-yocto.git
+    url: https://git.yoctoproject.org/git/meta-yocto
     branch: scarthgap
     path: layers/meta-yocto
     layers:
