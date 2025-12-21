@@ -1,0 +1,46 @@
+header:
+  version: 14
+distro: butteros
+machine: reterminal
+repos:
+  openembedded-core:
+    url: git://git.openembedded.org/openembedded-core.git
+    branch: scarthgap
+    path: layers/openembedded-core
+    layers:
+      meta:
+
+  meta-openembedded:
+    url: git://git.openembedded.org/meta-openembedded.git
+    branch: scarthgap
+    path: layers/meta-openembedded
+    layers:
+      meta-networking:
+      meta-python:
+      meta-gnome:
+      meta-oe:
+
+  meta-raspberrypi:
+    url: https://github.com/agherzan/meta-raspberrypi.git
+    branch: scarthgap
+    path: layers/meta-raspberrypi
+
+  meta-lts-mixins:
+    url: https://git.yoctoproject.org/meta-lts-mixins
+    branch: scarthgap/u-boot
+    path: layers/meta-lts-mixins
+
+  meta-wayland:
+    url: https://codeberg.org/flk/meta-wayland.git
+    path: layers/meta-wayland
+    branch: scarthgap
+
+  meta-yocto:
+    url: git://git.yoctoproject.org/git/meta-yocto.git
+    branch: scarthgap
+    path: layers/meta-yocto
+    layers:
+      meta-poky:
+      meta-yocto-bsp:
+
+local_conf_header:
