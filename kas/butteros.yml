@@ -2,6 +2,7 @@ header:
   version: 14
 distro: butteros
 machine: reterminal
+target: butteros-image-sway
 repos:
   bitbake:
     url: https://git.openembedded.org/bitbake
@@ -26,6 +27,8 @@ repos:
       meta-python:
       meta-gnome:
       meta-oe:
+      meta-multimedia:
+      meta-filesystems:
 
   meta-raspberrypi:
     url: https://github.com/agherzan/meta-raspberrypi
@@ -55,18 +58,53 @@ repos:
     branch: main
 
 local_conf_header:
+  standard: |
+    CONF_VERSION = "2"
+    IMAGE_FSTYPES = "wic wic.bmap"
+    PACKAGE_CLASSES="package_ipk"
+    USER_CLASSES = "buildstats"
+    PATCHRESOLVE = "noop"
+  dev: |
+    IMAGE_FEATURES += "debug-tweaks"
+  reduce_diskspace: |
+    INHERIT += "rm_work_and_downloads"
+    RM_OLD_IMAGE = "1"
+  diskmon: |
+    BB_DISKMON_DIRS = "\
+        STOPTASKS,${TMPDIR},1G,100K \
+        STOPTASKS,${DL_DIR},1G,100K \
+        STOPTASKS,${SSTATE_DIR},1G,100K \
+        STOPTASKS,/tmp,100M,100K \
+        HALT,${TMPDIR},100M,1K \
+        HALT,${DL_DIR},100M,1K \
+        HALT,${SSTATE_DIR},100M,1K \
+        HALT,/tmp,10M,1K"
   cache_sstate: |
     SSTATE_DIR = "/sstate"
 
   build_performance: |
     BB_NUMBER_THREADS = "16"
     PARALLEL_MAKE = "-j 16"
+  distro_features: |
+    IMAGE_INSTALL:append = " seeed-linux-dtoverlays "
+  systemd_config: |
+    DISTRO_FEATURES:append = " systemd"
+    VIRTUAL-RUNTIME_init_manager = "systemd"
+    DISTRO_FEATURES_BACKFILL_CONSIDERED = "sysvinit"
+    VIRTUAL-RUNTIME_initscripts = "systemd-compat-units"
+    NETWORK_MANAGER = "systemd"
 
-  build_handling: |
-    INHERIT="rm_work_and_downloads"
-    RM_OLD_IMAGE = "1"
-    IMAGE_FSTYPES = "wic wic.bmap"
-    PACKAGE_CLASSES="package_ipk"
+  default_passcode: |
+    # mkpasswd -m sha512crypt
+    # make sure to escape $
+    INHERIT += "extrausers"
+    EXTRA_USERS_PARAMS = " \
+      groupadd -r video; \
+      groupadd -r input; \
+      useradd -p '\$6\$HuoBc4fk6RuNTRRN\$AWcXL6LR5XXnWTtqVDTsPlg/GXOC9VpWyfaG6jfLTIbQ0ZbGbspavt7VFj3p/RwSDIdNKuW.haroPlCyktm.0.' \
+              -G video,input \
+              auto; \
+    "
 
   accepted_licenses: |
     LICENSE_FLAGS_ACCEPTED = "synaptics-killswitch "

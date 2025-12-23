@@ -1,0 +1,53 @@
+#!/bin/sh
+set -eu
+
+# Optional logging to user state dir (useful for bring-up).
+LOG_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/sway"
+mkdir -p "$LOG_DIR"
+exec >>"$LOG_DIR/session.log" 2>&1
+
+echo "=== sway-session start: $(date '+%Y-%m-%dT%H:%M:%S%z') ==="
+echo "UID=$(id -u) USER=$(id -un) HOME=$HOME"
+
+# Core session environment
+export XDG_SESSION_TYPE=wayland
+export XDG_CURRENT_DESKTOP=sway
+export XDG_SESSION_DESKTOP=sway
+
+# Ensure runtime dir exists (greetd + PAM/systemd usually set this)
+: "${XDG_RUNTIME_DIR:=/run/user/$(id -u)}"
+export XDG_RUNTIME_DIR
+if [ ! -d "$XDG_RUNTIME_DIR" ]; then
+  echo "ERROR: XDG_RUNTIME_DIR does not exist: $XDG_RUNTIME_DIR"
+  exit 1
+fi
+
+# Toolkit compatibility
+export QT_QPA_PLATFORM=wayland
+export GDK_BACKEND=wayland
+
+# Inform systemd/dbus about session env when available
+if command -v dbus-update-activation-environment >/dev/null 2>&1; then
+  dbus-update-activation-environment --systemd \
+    WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_RUNTIME_DIR || true
+fi
+
+# Start portal if present (best-effort; do nothing if not installed)
+if [ -x /usr/libexec/xdg-desktop-portal-wlr ]; then
+  /usr/libexec/xdg-desktop-portal-wlr >/dev/null 2>&1 &
+fi
+
+# Start controller if present (best-effort)
+if command -v butteros-controller >/dev/null 2>&1; then
+  butteros-controller >/dev/null 2>&1 &
+fi
+
+# Use explicit config if present
+SWAY_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/sway/config"
+
+echo "Starting sway (no dbus-run-session wrapper)"
+if [ -f "$SWAY_CONFIG" ]; then
+  exec sway -c "$SWAY_CONFIG"
+else
+  exec sway
+fi

@@ -1,0 +1,22 @@
+From 059d9e352a830023c535dd204268f09df4809614 Mon Sep 17 00:00:00 2001
+From: FakeApate <fakeapate@pm.me>
+Date: Sun, 21 Dec 2025 20:22:16 +0100
+Subject: [PATCH] fix command parameter
+
+---
+ data/meson.build | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/data/meson.build b/data/meson.build
+index 2f1adaf5..10b853af 100644
+--- a/data/meson.build
++++ b/data/meson.build
+@@ -78,7 +78,7 @@ runconf.set('wlrootsdir', join_paths(libexecdir, 'wlroots'))
+ runconf.set('compositor', get_option('compositor'))
+ 
+ if get_option('systemd')
+-  runconf.set('session_manager', '--systemd')
++  runconf.set('session_manager', '--systemd-service')
+ else
+   runconf.set('session_manager', '--builtin')
+ endif

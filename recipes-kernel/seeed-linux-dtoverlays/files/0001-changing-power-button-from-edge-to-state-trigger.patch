@@ -1,0 +1,68 @@
+From b5d9ff6aeaedf295b13424acc69bc485a3b073ae Mon Sep 17 00:00:00 2001
+From: FakeApate <fakeapate@pm.me>
+Date: Mon, 22 Dec 2025 22:41:56 +0000
+Subject: [PATCH] changing power button from edge to state trigger
+
+---
+ overlays/rpi/reTerminal-overlay.dts | 18 ++++++------------
+ 1 file changed, 6 insertions(+), 12 deletions(-)
+
+diff --git a/overlays/rpi/reTerminal-overlay.dts b/overlays/rpi/reTerminal-overlay.dts
+index 3541c03..d4b58cf 100644
+--- a/overlays/rpi/reTerminal-overlay.dts
++++ b/overlays/rpi/reTerminal-overlay.dts
+@@ -177,48 +177,42 @@
+ 				status = "okay";
+ 
+ 				usr_btn0: usr_btn0 {
+-					debounce-interval = <5>;
++					debounce-interval = <50>;
+ 					linux,code = <30>; /* BTN_0, KEY_A */
+ 					label = "usr_btn0";
+ 					gpios = <&mcp23008 0 1>;
+-					gpio-key,wakeup;
+ 					autorepeat;
+ 				};
+ 
+ 				usr_btn1: usr_btn1 {
+-					debounce-interval = <5>;
++					debounce-interval = <50>;
+ 					linux,code = <31>; /* BTN_1, KEY_S */
+ 					label = "usr_btn1";
+ 					gpios = <&mcp23008 2 1>;
+-					gpio-key,wakeup;
+ 					autorepeat;
+ 				};
+ 
+ 				usr_btn2: usr_btn2 {
+-					debounce-interval = <5>;
++					debounce-interval = <50>;
+ 					linux,code = <32>; /* BTN_2, KEY_D */
+ 					label = "usr_btn2";
+ 					gpios = <&mcp23008 1 1>;
+-					gpio-key,wakeup;
+ 					autorepeat;
+ 				};
+ 
+ 				usr_btn3: usr_btn3 {
+-					debounce-interval = <5>;
++					debounce-interval = <50>;
+ 					linux,code = <33>; /* BTN_3, KEY_F */
+ 					label = "usr_btn3";
+ 					gpios = <&mcp23008 3 1>;
+-					gpio-key,wakeup;
+ 					autorepeat;
+ 				};
+ 
+ 				pwr_btn: pwr_btn {
+-					debounce-interval = <5>;
+-					linux,code = <142>; /* PWR_KEY, KEY_SLEEP */
++					debounce-interval = <50>;
++					linux,code = <142>; /* KEY_SLEEP */
+ 					label = "power_key";
+ 					gpios = <&gpio 13 1>;
+-					gpio-key,wakeup;
+-					autorepeat;
+ 				};
+ 			};
+ 		};

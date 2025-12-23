@@ -4,14 +4,12 @@ LICENSE = "MIT"
 
 inherit packagegroup
 
-RDEPENDS:${PN} = "\
-    libdrm \
-    phosh \
+PACKAGE_ARCH = "${MACHINE_ARCH}"
+
+RDEPENDS:${PN} = " \
     wayland \
     wayland-protocols \
     mesa \
-    weston \
-    weston-init \
     wayland-utils \
-    xkeyboard-config \
+    xwayland \
 "

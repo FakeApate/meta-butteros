@@ -12,8 +12,9 @@ KERNEL_VERSION = "${@get_kernelversion_file("${STAGING_KERNEL_BUILDDIR}")}"
 SRCREV = "${AUTOREV}"
 
 SRC_URI = "git://github.com/Seeed-Studio/seeed-linux-dtoverlays.git;protocol=https;branch=master \
-    file://0001-compatible-for-yocto.patch \
-    "
+           file://0001-compatible-for-yocto.patch \
+           file://0001-changing-power-button-from-edge-to-state-trigger.patch \
+           "
 
 DEPENDS += " dtc-native"
 
@@ -39,15 +40,14 @@ do_install() {
         KO_DIR=${D}${nonarch_base_libdir}/modules/${KERNEL_VERSION}/extra/ \
         install_rpi
     
-    # Install device tree overlay files to /boot directory for rootfs
-    install -d ${D}/boot
+    # Install overlays to /boot/overlays (Raspberry Pi firmware dtoverlay= looks here)
+    install -d ${D}/boot/overlays
     if [ -d overlays/rpi ]; then
         for dtbo in overlays/rpi/*.dtbo; do
             if [ -f "$dtbo" ]; then
                 dtbo_name=$(basename "$dtbo")
-                # Remove '-overlay' suffix if present for standard naming
                 target_name=$(echo "$dtbo_name" | sed 's/-overlay\.dtbo$/.dtbo/')
-                install -m 0644 "$dtbo" "${D}/boot/$target_name"
+                install -m 0644 "$dtbo" "${D}/boot/overlays/$target_name"
             fi
         done
     fi
