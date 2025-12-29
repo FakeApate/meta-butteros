@@ -1,14 +1,14 @@
-From b5d9ff6aeaedf295b13424acc69bc485a3b073ae Mon Sep 17 00:00:00 2001
+From ac03a058175ced048c39d1b4e336eee330e13236 Mon Sep 17 00:00:00 2001
 From: FakeApate <fakeapate@pm.me>
-Date: Mon, 22 Dec 2025 22:41:56 +0000
-Subject: [PATCH] changing power button from edge to state trigger
+Date: Mon, 29 Dec 2025 15:44:31 +0000
+Subject: [PATCH] adjust overlay for butteros
 
 ---
  overlays/rpi/reTerminal-overlay.dts | 18 ++++++------------
  1 file changed, 6 insertions(+), 12 deletions(-)
 
 diff --git a/overlays/rpi/reTerminal-overlay.dts b/overlays/rpi/reTerminal-overlay.dts
-index 3541c03..d4b58cf 100644
+index 3541c03..588a7a5 100644
 --- a/overlays/rpi/reTerminal-overlay.dts
 +++ b/overlays/rpi/reTerminal-overlay.dts
 @@ -177,48 +177,42 @@
@@ -58,7 +58,7 @@ index 3541c03..d4b58cf 100644
 -					debounce-interval = <5>;
 -					linux,code = <142>; /* PWR_KEY, KEY_SLEEP */
 +					debounce-interval = <50>;
-+					linux,code = <142>; /* KEY_SLEEP */
++					linux,code = <245>; /* PWR_KEY, KEY_DISPLAY_OFF */
  					label = "power_key";
  					gpios = <&gpio 13 1>;
 -					gpio-key,wakeup;

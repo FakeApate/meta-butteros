@@ -1,0 +1,11 @@
+[Unit]
+Description=Install ButterOS greetd config on first boot (if unchanged)
+Before=greetd.service
+ConditionPathExists=/usr/share/butteros/greetd/config.toml
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/sh -c 'cp -f /usr/share/butteros/greetd/config.toml /etc/greetd/config.toml;'
+
+[Install]
+WantedBy=multi-user.target

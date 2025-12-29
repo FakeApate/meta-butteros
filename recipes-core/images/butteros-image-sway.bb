@@ -20,9 +20,10 @@ IMAGE_INSTALL:append = " \
     greetd \
     sway-session \
     xkeyboard-config \
+    wlogout \
     nwg-drawer \
+    butteros-greetd-config \
 "
 IMAGE_FEATURES += ""
 
-BAD_RECOMMENDATIONS:append = " sway-contrib foot"
 

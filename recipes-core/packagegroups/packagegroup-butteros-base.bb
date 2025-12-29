@@ -3,7 +3,7 @@ LICENSE = "MIT"
 
 inherit packagegroup
 
-PACKAGE_ARCH = "${MACHINE_ARCH}"
+PACKAGE_ARCH = "aarch64"
 
 RDEPENDS:${PN} = " \
     wpa-supplicant \
@@ -14,9 +14,9 @@ RDEPENDS:${PN} = " \
     which \
     kmod \
     systemd \
-    dbus \
     polkit \
     udev \
     dconf \
     shared-mime-info \
+    libiio \
 "

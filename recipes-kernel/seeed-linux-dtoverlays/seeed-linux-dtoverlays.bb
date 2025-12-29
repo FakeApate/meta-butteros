@@ -13,7 +13,7 @@ SRCREV = "${AUTOREV}"
 
 SRC_URI = "git://github.com/Seeed-Studio/seeed-linux-dtoverlays.git;protocol=https;branch=master \
            file://0001-compatible-for-yocto.patch \
-           file://0001-changing-power-button-from-edge-to-state-trigger.patch \
+           file://0001-adjust-overlay-for-butteros.patch \
            "
 
 DEPENDS += " dtc-native"
